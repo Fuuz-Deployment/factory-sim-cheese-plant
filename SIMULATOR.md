@@ -58,7 +58,7 @@ node scripts/make-preset.mjs      # regenerate presets/ab-1756-l85e-cheese.json
 ```
 Time acceleration: Device page → time factor (phase durations are simulated seconds; at 60 a
 make takes ~3.5 min). Docker, from `sims/`:
-`docker compose -p plant-sims -f apps/enip-cheese/docker-compose.yml up -d --build` starts
+`docker compose up -d --build            # from source, on the plant-floor network
 `enip-cheese` at 172.30.0.92:44818 (TCP + UDP) on `plant-floor`, host TCP 44892, UI
 http://localhost:7092. ListIdentity reports `ADVERTISE_IP` (172.30.0.92).
 

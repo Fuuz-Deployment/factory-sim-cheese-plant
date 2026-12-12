@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { startSim } from '@plant-sim/sim-core';
+import { startSim } from '@fuuz-sims/sdk';
 import { startServer } from '@plant-sim/enip-logix/src/server/index.mjs';
 import { meta as logixMeta, validateAddress as logixValidateAddress, validateSettings as logixValidateSettings } from '@plant-sim/enip-logix/src/main.mjs';
 import { CheesePlant, DEFAULTS } from './plant.mjs';

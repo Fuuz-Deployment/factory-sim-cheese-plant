@@ -1,5 +1,5 @@
 # ACME Creamery cheese plant: one ControlLogix 1756-L85E (CHEESE_PLANT) over EtherNet/IP.
-#   alone:  docker compose -p plant-sims -f apps/enip-cheese/docker-compose.yml up -d --build   (from sims/)
+#   alone:  docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #   all:    docker compose up -d --build                                                       (root compose)
 #
 # On the plant-floor network the controller listens on the real EtherNet/IP port 44818 (TCP and
@@ -8,11 +8,11 @@
 
 services:
   enip-cheese:
-    build: { context: ../.., dockerfile: apps/enip-cheese/Dockerfile }
-    image: plant-sim/enip-cheese:0.1.0
+    build: .
+    image: plant-sim-enip-cheese:dev
     hostname: enip-cheese
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ${ENIP_CHEESE_PRESET:-ab-1756-l85e-cheese}
       DEVICE_NAME: ${ENIP_CHEESE_DEVICE_NAME:-}

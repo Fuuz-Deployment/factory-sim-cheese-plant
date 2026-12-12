@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { validateConfig, normalizeConfig } from '@plant-sim/sim-core';
+import { validateConfig, normalizeConfig } from '@fuuz-sims/sdk';
 import { validateAddress, validateSettings } from '../src/main.mjs';
 
 const file = new URL('../presets/ab-1756-l85e-cheese.json', import.meta.url);

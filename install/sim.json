@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../install/sim.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Fuuz-Deployment/factory-sim-sdk/main/sdk/sim.schema.json",
   "id": "enip-cheese",
   "title": "Cheese plant (ControlLogix EtherNet/IP)",
   "ui": 7092,
