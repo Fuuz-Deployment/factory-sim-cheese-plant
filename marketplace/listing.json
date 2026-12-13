@@ -30,7 +30,16 @@
         "body": "Factory Sim Cheese Plant Package adds the devices, data flows and Cheese Plant Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: copper cheese vats and molds in a cheese make room. Photo: Caroline Roose on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: cheese wheels aging on shelves. Photo: Silke Liebig-Braunholz on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
