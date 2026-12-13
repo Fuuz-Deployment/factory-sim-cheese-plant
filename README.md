@@ -1,39 +1,46 @@
 # Factory Sim Cheese Plant
 
-A cheese make room run by one ControlLogix. A whole process behind one Rockwell controller, with alarms to notify on. Bootcamp course 8.
+**Part 1 of 2: the simulator.** Part 2 is its Fuuz package, [Factory Sim Cheese Plant Package](https://marketplace.fuuz.com/apps/factory-pkg-cheese-plant) ([repo](https://github.com/Fuuz-Deployment/factory-pkg-cheese-plant)).
 
-This is the Fuuz package for the **Cheese plant (ControlLogix EtherNet/IP)** simulator (`enip-cheese`) of the [Factory Simulation Suite](https://github.com/Fuuz-Deployment/factory-simulation-suite):
-realistic plant machines and business systems that run in Docker on your own computer. It adds to your Fuuz tenant
-1 device, 18 device subscriptions, 3 data flows and 1 screen, bound to the device gateway the suite installs and pairs as `sims-gateway`.
+A cheese make room run by one ControlLogix.
 
-## Install
+This is the **Cheese plant (ControlLogix EtherNet/IP)** simulator (`enip-cheese`) of the [Factory Simulation Suite](https://github.com/Fuuz-Deployment/factory-simulation-suite). It runs in Docker on
+your own computer, speaks its native protocol on ports 7092, 44892, and has its own web page at http://localhost:7092
+to watch it run and inject faults. Nothing is installed into Fuuz from here: that is Part 2.
 
-1. Install the simulator with the Factory Simulation Suite installer: on Windows download
-   [Install-CheesePlant.cmd](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/Install-CheesePlant.cmd) and double-click it, or in PowerShell
-   `& ([scriptblock]::Create((irm https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.ps1))) -Sim enip-cheese`. On macOS or Linux:
-   `curl -fsSL https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.sh | bash -s -- enip-cheese`.
-2. Pair the gateway once: open http://localhost:5990, sign in with your Fuuz email, password and domain, pick your
+## How the two parts fit
+
+| | What it is | Where it runs | Marketplace listing |
+|---|---|---|---|
+| Part 1 | This simulator | Docker on your computer | [Factory Sim Cheese Plant](https://marketplace.fuuz.com/apps/factory-sim-cheese-plant) |
+| Part 2 | Its Fuuz package: 1 device, 18 device subscriptions, 3 data flows and 1 screen | Your Fuuz tenant | [Factory Sim Cheese Plant Package](https://marketplace.fuuz.com/apps/factory-pkg-cheese-plant) |
+| Suite | Installer, launch panel and the shared device gateway (`sims-gateway`) | Your computer | [Factory Simulation Suite](https://marketplace.fuuz.com/apps/factory-simulation-suite) |
+
+The suite's installer and launch panel install only the version Fuuz approved on this simulator's listing: the
+release has to come from the approved commit, and its Docker image is pinned by digest.
+
+## Install the simulator
+
+- **Windows:** download [Install-CheesePlant.cmd](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/Install-CheesePlant.cmd) and double-click it, or in PowerShell
+  `& ([scriptblock]::Create((irm https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.ps1))) -Sim enip-cheese`.
+- **macOS or Linux:** `curl -fsSL https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.sh | bash -s -- enip-cheese`
+
+The installer installs Docker if you don't have it (it asks first), starts the simulator and the shared device
+gateway, and opens the launch panel at http://localhost:7990. Open **Cheese Plant** there, or go to http://localhost:7092.
+
+## Connect it to Fuuz (Part 2)
+
+1. Pair the gateway once: open http://localhost:5990, sign in with your Fuuz email, password and domain, pick your
    tenant, keep the suggested gateway user email and click **Create/Log in user**. It pairs as `sims-gateway`.
-3. Install this package into the same tenant from the Fuuz Marketplace, or import
-   [Plant Sim Cheese Plant@1.1.2.fuuz](Plant%20Sim%20Cheese%20Plant@1.1.2.fuuz) from this repo.
-4. Give yourself the **Plant Simulators** role, then open **Cheese Plant Dashboard**. The simulator's own page (from the launch panel at
-   http://localhost:7990) walks through the same steps under **Connect to Fuuz**.
+2. Install [Factory Sim Cheese Plant Package](https://marketplace.fuuz.com/apps/factory-pkg-cheese-plant) into the same tenant from the Fuuz Marketplace.
+3. Give yourself the **Plant Simulators** role, then open **Cheese Plant Dashboard**. The simulator's own page walks through
+   the same steps under **Connect to Fuuz**.
 
-## What's inside
-
-- Devices: simsCheeseLogix
-- Screens: Plant Sim Cheese Plant Dashboard
-- Routes: Cheese Plant Dashboard
-- Data flows: simsDeviceDashboard, simsNativeSeed, simsCheeseLogixLive
-- Roles: Plant Simulators
-- Device subscriptions: 18
-
-Version 1.1.2. Built from [fuuz-plant-sim](https://github.com/Fuuz-Deployment/fuuz-plant-sim) and released with
-Factory Simulation Suite 0.3.8. For development, demos and training, not for production use.
+For development, demos and training, not for production use.
 
 ## The simulator's source
 
-This repo is also the simulator itself: the source, tests and image build. See [SIMULATOR.md](SIMULATOR.md) for the
+This repo holds the simulator's source, tests and image build. See [SIMULATOR.md](SIMULATOR.md) for the
 device, its protocol and how to run it. A `vX.Y.Z` tag (matching `package.json`) runs the tests, pushes
 `ghcr.io/fuuz-deployment/plant-sim-enip-cheese:X.Y.Z` and publishes the release that the Factory Simulation
 Suite installs once Fuuz approves the version on the marketplace. It is built on the
