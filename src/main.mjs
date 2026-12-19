@@ -73,7 +73,18 @@ export async function main(overrides = {}) {
     ...overrides
   });
   const plant = new CheesePlant(ctx.sim).start();
-  const server = await startServer(ctx.sim, { port: overrides.protocolPort ?? PROTOCOL_PORT, host: overrides.protocolHost, udp: overrides.udp ?? true });
+  /* BIND_HOST: the address EtherNet/IP listens on (default all). The fuuz-sim app gives the controller its own fixed
+     host IP on 44818, because the Fuuz ethernetIpPlc driver dials <ip>:44818 and takes no port. */
+  const host = overrides.protocolHost ?? ((overrides.env || process.env).BIND_HOST || undefined);
+  const port = overrides.protocolPort ?? PROTOCOL_PORT;
+  let server;
+  try {
+    server = await startServer(ctx.sim, { port, host, udp: overrides.udp ?? true });
+  } catch (e) {
+    plant.stop(); await ctx.shutdown();
+    if (e.code === 'EADDRNOTAVAIL') { throw new Error(`EtherNet/IP: ${host} is not an address of this computer, so ${host}:${port} cannot listen. Add it first (README.md, "The controller's IP address").`); }
+    throw e;
+  }
   return { ...ctx, server, plant, close: async () => { plant.stop(); await server.close(); await ctx.shutdown(); } };
 }
 

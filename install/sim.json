@@ -5,12 +5,26 @@
   "ui": 7092,
   "ports": [
     7092,
-    44892
+    44818
   ],
   "short": "CheesePlant",
   "needs": [],
   "bundles": [
     "bootcamp-301",
     "process"
-  ]
+  ],
+  "env": {
+    "PRESET": "ab-1756-l85e-cheese",
+    "BIND_HOST": "198.18.0.92",
+    "ADVERTISE_IP": "198.18.0.92",
+    "ADVERTISE_HOST": "198.18.0.92"
+  },
+  "fuuz": {
+    "package": "Plant Sim Cheese Plant",
+    "packageVersion": "1.1.3",
+    "dashboardRoute": "/simsCheese/plantSimCheesePlantDashboard",
+    "devices": [
+      "simsCheeseLogix"
+    ]
+  }
 }

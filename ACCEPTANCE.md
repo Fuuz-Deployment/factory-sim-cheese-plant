@@ -1,7 +1,7 @@
 # enip-cheese acceptance
 
-Run against the container (`plant-sims-enip-cheese-1`: 172.30.0.92:44818 on plant-floor, host
-TCP 44892, UI http://localhost:7092) or `node src/main.mjs`. Tick each line; note the client
+Run against the simulator on the host (the fuuz-sim app: 198.18.0.92:44818, UI http://localhost:7092)
+or `node src/main.mjs`. Tick each line; note the client
 version and anything that differs. The protocol checks of [enip-logix](../enip-logix/ACCEPTANCE.md)
 apply unchanged (same server); this list covers the plant.
 
@@ -18,14 +18,14 @@ apply unchanged (same server); this list covers the plant.
 - [x] Preset regenerates identically and validates
 
 ## Real clients (manual)
-- [ ] pylogix `PLC('127.0.0.1')`, `Port = 44892`: `GetTagList()` shows Bay1 … HMI and the four
+- [ ] pylogix `PLC('198.18.0.92')`: `GetTagList()` shows Bay1 … HMI and the four
       programs; `Read('Vat1.PhaseText')` returns text
 - [ ] Ignition / Kepware Logix driver, path `1,0`: browse the UDTs, subscribe to `Vat1.pH`,
       `HTST.HoldTemp`; values move once per second
 - [ ] Studio 5000 is not a target (no program upload)
 
 ## Fuuz gateway (ethernetIpPlc)
-- [ ] Device: host `172.30.0.92`, port 44818, slot 0 (gateway on plant-floor)
+- [ ] Device: IP `198.18.0.92` (port 44818), slot 0 (gateway in Docker on plant-floor, reaching the host)
 - [ ] Add the 18 subscriptions of README "## Fuuz subscriptions" (`RawMilk_L` with scope
       `Reception`); every point shows a value, STRING points show text
 - [ ] `Vat1.Phase` / `PhaseText` / `BatchID` progress through a batch (time factor 60 in the UI
