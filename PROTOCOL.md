@@ -14,7 +14,7 @@ repeated here.
 | Firmware | 35.11 | assumed (any v33+ works the same for clients: instance-id addressing) |
 | Controller name | `CHEESE_PLANT` (the device name; CIP class 0x64 / Program name) | assumed |
 | Route | backplane port 1, slot 0, 13-slot chassis | assumed |
-| EtherNet/IP | TCP + UDP 44818 at 172.30.0.92 on plant-floor; host TCP 44892 | given by the task |
+| EtherNet/IP | TCP + UDP 44818 at 198.18.0.92 on the host (`BIND_HOST`) | the Fuuz driver dials `<ip>:44818` |
 | Tag model | controller-scoped UDT tags per unit (`Vat1`…`Vat6` of `CHEESE_VAT`, …), programs `Reception`, `Vats`, `Packaging`, `MainProgram` for program-scoped tags, `HMI` command UDT, alarm words | Logix conventions (enip-logix); scalar UDT tags rather than `Vat[6]` because the Fuuz ethernetIpPlc face cannot use `[` |
 
 The Fuuz `ethernetIpPlc` driver is built on st-ethernet-ip 2.7.5: a subscription is

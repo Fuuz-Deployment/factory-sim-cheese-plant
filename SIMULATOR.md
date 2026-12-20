@@ -51,16 +51,19 @@ make), `vat3-agitator-trip`, `ripening-refrigeration` (room 2 > 13 °C), `brine-
 device faults (power off, comm loss, latency, protocol error, PROGRAM mode) all apply too.
 
 ## Run
+The fuuz-sim app starts it with the environment in [install/sim.json](install/sim.json): EtherNet/IP on
+198.18.0.92:44818 (TCP + UDP), UI http://localhost:7092. That address has to exist on the computer first
+(README.md, "The controller's IP address"). From source (Node.js 22 or later):
 ```
-node src/main.mjs                 # UI + API http://localhost:8080, EtherNet/IP tcp/udp 44818
-npm test                          # from sims/: npm test -w @plant-sim/enip-cheese
+npm ci
+UI_PORT=7092 BIND_HOST=198.18.0.92 ADVERTISE_IP=198.18.0.92 ADVERTISE_HOST=198.18.0.92 npm start
+node src/main.mjs                 # UI + API http://localhost:8080, EtherNet/IP tcp/udp 44818 on every address
+npm test
 node scripts/make-preset.mjs      # regenerate presets/ab-1756-l85e-cheese.json
 ```
-Time acceleration: Device page → time factor (phase durations are simulated seconds; at 60 a
-make takes ~3.5 min). Docker, from `sims/`:
-`docker compose up -d --build            # from source, on the plant-floor network
-`enip-cheese` at 172.30.0.92:44818 (TCP + UDP) on `plant-floor`, host TCP 44892, UI
-http://localhost:7092. ListIdentity reports `ADVERTISE_IP` (172.30.0.92).
+`BIND_HOST` is the address EtherNet/IP listens on (default: every address); `PROTOCOL_PORT` its port (default
+44818). ListIdentity reports `ADVERTISE_IP`. Time acceleration: Device page → time factor (phase durations are
+simulated seconds; at 60 a make takes ~3.5 min).
 
 Connect a client: pycomm3 `LogixDriver('host/0')`, pylogix `PLC('host')` with slot 0,
 st-ethernet-ip `controller.connect(host, 0)`, Kepware / Ignition Logix driver path `1,0`.
@@ -74,7 +77,7 @@ paths freely, but keep the ids.
 ## Fuuz subscriptions
 
 The Fuuz gateway's `ethernetIpPlc` driver (st-ethernet-ip) reads these scalar points. Device:
-host `172.30.0.92`, port 44818, slot 0. Each subscription is `{ tag, type, scope? }` from the
+IP `198.18.0.92` (the driver always uses port 44818), slot 0. Each subscription is `{ tag, type, scope? }` from the
 table; `scope` only for program tags (then `tag` is the name inside the program). All of them
 are checked with st-ethernet-ip in `test/fuuz-face.test.mjs`.
 
